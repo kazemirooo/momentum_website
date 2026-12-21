@@ -7,7 +7,7 @@ A modern, responsive website for Momentum massage and beauty salon, featuring bi
 - **Responsive Design** - Works seamlessly on desktop, tablet, and mobile devices
 - **Bilingual Support** - Full Serbian and English language versions
 - **Sticky Navigation** - Smooth scrolling with dynamic navbar effects
-- **Contact Form** - JavaScript validation with live feedback and working hours enforcement
+- **Reservation Requests** - Bilingual form with server-side validation and email notifications
 - **Service Catalog** - Detailed massage services, equipment treatments and packages
 - **Modern UI** - Blurred shapes background, glassmorphism cards, Cormorant Garamond typography
 - **Scroll Animations** - Fade-in effects on cards via Intersection Observer
@@ -54,6 +54,9 @@ momentum_website/
 │   ├── coupons_en.html         # Gift coupons (EN)
 │   ├── kontakt.html            # Contact & booking (SR)
 │   └── contact_en.html         # Contact & booking (EN)
+├── functions/
+│   └── api/
+│       └── reserve.js          # Handles reservation requests
 ├── styles/
 │   └── styles.css              # Main stylesheet
 └── js/
@@ -131,7 +134,14 @@ cd momentum_website
 - Working hours enforcement: Mon–Fri 17:00–22:00, Sat–Sun 12:00–22:00
 - Time slots in 30-minute intervals
 - Past date prevention
-- Success/error feedback messages
+- Server-side spam checks
+- Reservation notification to the salon
+- Acknowledgement email in the language of the form
+- Requests remain pending until the salon calls to confirm; this is not live calendar booking
+
+### Reservation Requests
+
+Reservation requests are checked server-side and emailed to the salon. Clients receive an acknowledgement in the language of the form; it explains that the appointment is pending until confirmed by phone. Requests are not stored in an application database.
 
 ### Animations & Effects
 - Hero section fade-up entrance animations
@@ -182,9 +192,8 @@ Replace the Google Fonts link in each HTML file and update `font-family` in `sty
 
 ## 📝 Planned Enhancements
 
-- [ ] Backend integration for contact form (in progress)
-- [ ] Online booking system with calendar
-- [ ] Database for appointments
+- [ ] Database for reservation requests and appointment status
+- [ ] Online booking system with calendar and double-booking prevention
 - [ ] Payment gateway for gift coupons
 - [ ] Admin dashboard
 - [ ] Photo gallery with lightbox
