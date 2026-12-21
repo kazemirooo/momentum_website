@@ -15,6 +15,7 @@
         <title>Contact — Momentum</title>
         <link rel="stylesheet" href="../styles/styles.css">
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         <script type="module" src="../js/scripts.js"></script>
     </head>
     <body>
@@ -70,6 +71,7 @@
                 <div class="forma-card">
                     <h2>Booking Form</h2>
                     <form id="kontakt-forma" action="#" method="post" novalidate>
+                        <input type="hidden" name="language" value="en">
 
                         <div class="forma-group">
                             <label for="name">Full Name *</label>
@@ -135,8 +137,12 @@
 
                         <div class="forma-group">
                             <label for="message">Notes</label>
-                            <textarea id="message" name="message" placeholder="Additional notes, allergies, special requests..."></textarea>
+                            <textarea id="message" name="message" placeholder="Additional note (please do not include health information)"></textarea>
                         </div>
+
+                        <label class="reservation-trap" aria-hidden="true">Leave this field empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG6aeFzCpsEVTz4f"></div>
+                        <div class="reservation-status" role="status" aria-live="polite"></div>
 
                         <button type="submit">Book Appointment</button>
                     </form>

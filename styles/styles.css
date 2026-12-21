@@ -4,6 +4,23 @@
     box-sizing: border-box;
 }
 
+.reservation-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.reservation-status {
+    margin: 12px 0;
+    font-size: 0.95rem;
+}
+
+.reservation-status:empty {
+    display: none;
+}
+
 :root {
     --pink-light: #ffc8d9;
     --pink-mid: #ffb6c9;

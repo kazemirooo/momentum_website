@@ -1,7 +1,6 @@
 // ===== scripts.js =====
 
 import { isValidEmail, isValidPhone, isValidName, isDateInPast, debounce, throttle } from './helper.js';
-import { encryptFormData } from './crypto.js';
 
 // ===== STICKY HEADER =====
 document.addEventListener('DOMContentLoaded', () => {
@@ -296,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const nameInput = document.getElementById('name');
   const emailInput = document.getElementById('email');
   const phoneInput = document.getElementById('phone');
-  const datetimeInput = document.getElementById('datetime'); // null on kontakt page
+  const dateInput = document.getElementById('datum');
 
   if (!nameInput || !emailInput || !phoneInput) return;
 
@@ -368,27 +367,17 @@ document.addEventListener('DOMContentLoaded', () => {
     return true;
   };
 
-  // Validate datetime field — only if it exists on the page
-  const validateDatetime = () => {
-    if (!datetimeInput) return true;
-    const val = datetimeInput.value;
-    if (!val) {
-      showError(datetimeInput, 'Molimo izaberite željeni termin');
-      return false;
-    }
-    if (isDateInPast(val)) {
-      showError(datetimeInput, 'Ne možete izabrati prošli termin');
-      return false;
-    }
-    removeError(datetimeInput);
-    return true;
-  };
-
   // Live validation on blur (when user leaves the field)
   nameInput.addEventListener('blur', validateName);
   emailInput.addEventListener('blur', validateEmail);
   phoneInput.addEventListener('blur', validatePhone);
-  datetimeInput?.addEventListener('blur', validateDatetime);
+  dateInput?.addEventListener('change', () => {
+    if (dateInput.value && isDateInPast(`${dateInput.value}T23:59:59`)) {
+      showError(dateInput, document.documentElement.lang === 'en' ? 'Choose a date that is not in the past' : 'Izaberite današnji ili budući datum');
+      return;
+    }
+    removeError(dateInput);
+  });
 
   // Re-validate on input if field already has an error (debounced)
   nameInput.addEventListener('input', debounce(() => {
@@ -408,60 +397,44 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
 
     // Run all validations before submitting
-    const valid = validateName() && validateEmail() && validatePhone() && validateDatetime();
+    const valid = validateName() && validateEmail() && validatePhone();
 
     if (valid) {
-      // Encrypt form data before sending
-    const formData = {
-    name: nameInput.value,
-    email: emailInput.value,
-    phone: phoneInput.value,
-    datetime: datetimeInput?.value || '',
-    message: document.getElementById('message')?.value || ''
-};
+      const status = form.querySelector('.reservation-status');
+      const submitButton = form.querySelector('button[type="submit"]');
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload.turnstileToken = payload['cf-turnstile-response'] || '';
+      delete payload['cf-turnstile-response'];
 
-      const encrypted = encryptFormData(formData);
-      console.log('Encrypted data:', encrypted);
-
-      // Convert FormData to JSON object
-      const data = new FormData(form);
-      const jsonData = {};
-      data.forEach((value, key) => {
-        jsonData[key] = value;
-      });
-
-      // Send POST request to local server using Fetch API
       try {
-        const response = await fetch('https://momentumnis.com/submit', {
+        submitButton.disabled = true;
+        if (status) status.textContent = document.documentElement.lang === 'en' ? 'Sending request…' : 'Šaljemo zahtev…';
+        const response = await fetch('/api/reserve', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify(jsonData),
+          body: JSON.stringify(payload),
         });
 
-        // Throw error if response is not OK
         if (!response.ok) {
           throw new Error(`Response status: ${response.status}`);
         }
 
-        console.log('Data sent successfully:', jsonData);
-
-        // Show success message to user
-        const msg = document.createElement('div');
-        msg.className = 'success-message';
-        msg.innerHTML = '<h3>✓ Uspešno poslato!</h3><p>Vaš zahtev je primljen. Kontaktiraćemo vas uskoro.</p>';
-        form.insertAdjacentElement('beforebegin', msg);
-
-        // Reset form and remove success message after 3 seconds
-        setTimeout(() => {
-          form.reset();
-          document.querySelectorAll('.success').forEach(el => el.classList.remove('success'));
-          msg.remove();
-        }, 3000);
-
+        if (status) status.textContent = document.documentElement.lang === 'en'
+          ? 'Request received. We will call you to confirm; your appointment is not confirmed yet.'
+          : 'Zahtev je primljen. Pozvaćemo vas radi potvrde; termin još nije potvrđen.';
+        form.reset();
+        document.querySelectorAll('.success').forEach(el => el.classList.remove('success'));
+        window.turnstile?.reset();
       } catch (error) {
-        console.error('Fetch error:', error.message);
+        if (status) status.textContent = document.documentElement.lang === 'en'
+          ? 'We could not send your request. Please try again or call us.'
+          : 'Zahtev nije poslat. Pokušajte ponovo ili nas pozovite.';
+        window.turnstile?.reset();
+      } finally {
+        submitButton.disabled = false;
       }
 
     } else {
