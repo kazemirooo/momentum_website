@@ -29,10 +29,6 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
 });
 
-const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-})[character]);
-
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('Origin');
   if (!ALLOWED_ORIGINS.has(origin)) return json({ error: 'Request not allowed.' }, 403);
@@ -136,9 +132,7 @@ export async function onRequestPost({ request, env }) {
       text: language === 'en'
         ? `Hello ${name},\n\nWe received your reservation request (${appointment}). This is not a confirmed appointment. We will call you to agree on a time.\n\nMomentum Salon`
         : `Zdravo ${name},\n\nPrimili smo vaš zahtev za termin (${appointment}). Ovo još nije potvrđen termin. Pozvaćemo vas da dogovorimo termin.\n\nMomentum Salon`,
-      html: language === 'en'
-        ? `<p>Hello ${escapeHtml(name)},</p><p>We received your reservation request (${escapeHtml(appointment)}). This is not a confirmed appointment. We will call you to agree on a time.</p><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:10px"><img src="https://momentumnis.com/assets/logo/logo.png" alt="" width="36" height="36" style="display:block;object-fit:contain"></td><td style="vertical-align:middle"><strong>Momentum Salon</strong></td></tr></table>`
-        : `<p>Zdravo ${escapeHtml(name)},</p><p>Primili smo vaš zahtev za termin (${escapeHtml(appointment)}). Ovo još nije potvrđen termin. Pozvaćemo vas da dogovorimo termin.</p><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:10px"><img src="https://momentumnis.com/assets/logo/logo.png" alt="" width="36" height="36" style="display:block;object-fit:contain"></td><td style="vertical-align:middle"><strong>Momentum Salon</strong></td></tr></table>`,
+
     },
   ];
 
