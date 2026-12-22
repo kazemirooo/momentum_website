@@ -2031,3 +2031,46 @@ footer a:hover {
     will-change: transform;
     contain: strict;
 }
+
+/* Phone version: CSS-only snow layers (GPU-animated, no JavaScript per frame) */
+.snow-css {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.snow-css-sway {
+    position: absolute;
+    inset: 0 -20px;
+    animation: snow-sway ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.snow-css-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* One extra tile above the screen, so sliding down by exactly one tile loops seamlessly */
+    top: calc(var(--tile) * -1);
+    bottom: 0;
+    background-repeat: repeat;
+    background-size: var(--tile) var(--tile);
+    animation: snow-fall linear infinite;
+    will-change: transform;
+}
+
+@keyframes snow-fall {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, var(--tile), 0); }
+}
+
+@keyframes snow-sway {
+    from { transform: translate3d(-12px, 0, 0); }
+    to   { transform: translate3d(12px, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow-css { display: none; }
+}

@@ -5,9 +5,9 @@
 const SNOW_START = { month: 12, day: 1 };
 const SNOW_END = { month: 1, day: 15 };
 
-// Phones get a much lighter version so scrolling and the glass/blur effects stay smooth
-const DESKTOP = { maxFlakes: 120, fps: 60, maxDpr: 2, pauseOnScroll: false };
-const MOBILE = { maxFlakes: 22, fps: 30, maxDpr: 1, pauseOnScroll: true };
+// Desktop: canvas animation. Phones: pure-CSS layers (see initCssSnow) because
+// redrawing a canvas from JavaScript competes with scrolling on iOS Safari.
+const DESKTOP = { maxFlakes: 120, fps: 60, maxDpr: 2 };
 
 function isSnowSeason(date = new Date()) {
   const md = (date.getMonth() + 1) * 100 + date.getDate();
@@ -41,7 +41,11 @@ export function initSnow() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-  const cfg = isMobile ? MOBILE : DESKTOP;
+  if (isMobile) {
+    initCssSnow();
+    return;
+  }
+  const cfg = DESKTOP;
   const dpr = Math.min(window.devicePixelRatio || 1, cfg.maxDpr);
   const frameInterval = 1000 / cfg.fps;
 
@@ -59,8 +63,6 @@ export function initSnow() {
   let flakes = [];
   let rafId = null;
   let lastFrame = 0;
-  let scrollTimer = null;
-  let scrolling = false;
 
   const flakeCount = () =>
     Math.round(Math.min(cfg.maxFlakes, Math.max(15, (width * height) / 12000)));
@@ -122,7 +124,7 @@ export function initSnow() {
   };
 
   const start = () => {
-    if (rafId || document.hidden || scrolling) return;
+    if (rafId || document.hidden) return;
     lastFrame = 0;
     rafId = requestAnimationFrame(draw);
   };
@@ -137,20 +139,49 @@ export function initSnow() {
   // Pause when the tab isn't visible to save battery
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 
-  // On phones, freeze the snow while scrolling so the page scrolls smoothly
-  if (cfg.pauseOnScroll) {
-    window.addEventListener(
-      'scroll',
-      () => {
-        scrolling = true;
-        stop();
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-          scrolling = false;
-          start();
-        }, 200);
-      },
-      { passive: true }
-    );
+}
+
+// ===== Phone version =====
+// A few layers of pre-drawn snow, each a repeating tile that slides down with a
+// CSS animation. The GPU moves them on its own: no JavaScript runs per frame,
+// so scrolling stays smooth.
+const CSS_LAYERS = [
+  // tile size (px), flakes per tile, flake radius range, seconds per tile, sway seconds
+  { tile: 260, count: 5, rMin: 1, rMax: 1.8, fall: 11, sway: 5 },
+  { tile: 380, count: 4, rMin: 2, rMax: 3, fall: 10, sway: 7 },
+];
+
+function makeTile({ tile, count, rMin, rMax }) {
+  let dots = '';
+  for (let i = 0; i < count; i++) {
+    const x = (4 + Math.random() * (tile - 8)).toFixed(1);
+    const y = (4 + Math.random() * (tile - 8)).toFixed(1);
+    const r = (rMin + Math.random() * (rMax - rMin)).toFixed(1);
+    const o = (0.65 + Math.random() * 0.35).toFixed(2);
+    dots += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="${o}" stroke="#4a2e2e" stroke-opacity="0.12" stroke-width="0.8"/>`;
   }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tile}" height="${tile}">${dots}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+function initCssSnow() {
+  const container = document.createElement('div');
+  container.className = 'snow-css';
+  container.setAttribute('aria-hidden', 'true');
+
+  for (const layer of CSS_LAYERS) {
+    const sway = document.createElement('div');
+    sway.className = 'snow-css-sway';
+    sway.style.animationDuration = `${layer.sway}s`;
+
+    const fall = document.createElement('div');
+    fall.className = 'snow-css-layer';
+    fall.style.setProperty('--tile', `${layer.tile}px`);
+    fall.style.backgroundImage = makeTile(layer);
+    fall.style.animationDuration = `${layer.fall}s`;
+
+    sway.appendChild(fall);
+    container.appendChild(sway);
+  }
+  document.body.appendChild(container);
 }

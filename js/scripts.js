@@ -1,7 +1,7 @@
 // ===== scripts.js =====
 
 import { isValidEmail, isValidPhone, isValidName, isDateInPast, debounce, throttle } from './helper.js';
-import { initSnow } from './snow.js';
+import { initSnow } from './snow.js?v=3';
 
 // ===== SEASONAL SNOW =====
 document.addEventListener('DOMContentLoaded', initSnow);
