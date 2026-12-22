@@ -1762,16 +1762,12 @@ footer a:hover {
         flex-wrap: nowrap !important;
     }
 
-    /* Meant for the logo. Every menu link is also the first child of its <li>,
-       so exclude the Kontakt button or it loses its pink background on phones. */
-    nav a:first-child:not(.kontakt-link) {
+    /* Logo link only. (This used to be "nav a:first-child", which also matched
+       every menu link, because each one is the first child of its <li>.) */
+    nav .container > a:first-child,
+    nav .container > a:first-child:hover,
+    nav .container > a:first-child:active {
         padding: 0 !important;
-        background: none !important;
-        transform: none !important;
-    }
-
-    nav a:first-child:not(.kontakt-link):hover,
-    nav a:first-child:not(.kontakt-link):active {
         background: none !important;
         transform: none !important;
     }
@@ -1787,8 +1783,9 @@ footer a:hover {
         width: 100%;
         text-align: center;
         transition: 0.3s;
-        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
-        padding: 30px 0;
+        box-shadow: 0 18px 30px rgba(74, 46, 46, 0.12);
+        border-radius: 0 0 20px 20px;
+        padding: 14px 0 18px;
         z-index: 999;
         height: auto;
         overflow-y: auto;
@@ -1803,20 +1800,90 @@ footer a:hover {
     nav ul.nav-menu li {
         margin: 0;
         width: 100%;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.45);
     }
 
+    /* Menu links: the site's serif, cocoa brown, calm left-aligned rows */
     nav ul.nav-menu a {
-        padding: 18px 30px !important;
-        font-size: 18px !important;
+        padding: 16px 32px !important;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 25px !important;
+        font-weight: 600;
+        line-height: 1.2;
         text-align: left !important;
+        color: var(--brown) !important;
+        background: none !important;
+        border-radius: 0;
+        transform: none !important;
     }
 
-    nav li ul {
+    /* No sweep/hover boxes on touch screens */
+    nav ul.nav-menu a::before {
+        display: none;
+    }
+
+    /* Current page: a small pink dot instead of pink text (pink on pink is unreadable) */
+    nav ul.nav-menu a.active:not(.kontakt-link)::after {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-left: 10px;
+        border-radius: 50%;
+        background: var(--pink-dark);
+        vertical-align: middle;
+    }
+
+    /* Sub-pages: always shown, smaller and indented under their parent (phones can't hover) */
+    nav ul.nav-menu li ul {
+        display: block;
         position: static;
+        background: none;
         box-shadow: none;
+        min-width: 0;
         width: 100%;
-        margin: 5px 0 0 15px;
+        margin: -6px 0 0;
+        padding: 0 0 10px;
+        animation: none;
+    }
+
+    nav ul.nav-menu li ul li {
+        border-bottom: none;
+    }
+
+    nav ul.nav-menu li ul a {
+        padding: 7px 32px 7px 48px !important;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 16px !important;
+        font-weight: 400;
+        color: var(--brown-light) !important;
+    }
+
+    /* Kontakt: an inset button matching the hero's "Zakažite termin" */
+    nav ul.nav-menu li:has(> .kontakt-link) {
+        border-bottom: none;
+        padding: 22px 24px 6px;
+    }
+
+    nav ul.nav-menu a.kontakt-link {
+        padding: 15px 24px !important;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 17px !important;
+        font-weight: 600;
+        text-align: center !important;
+        color: white !important;
+        background: var(--pink-dark) !important;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(255, 157, 181, 0.45);
+    }
+
+    /* Language flag: lined up with the links above */
+    nav ul.nav-menu li:has(> .language-switcher) {
+        border-bottom: none;
+    }
+
+    nav ul.nav-menu a.language-switcher {
+        padding: 14px 32px !important;
     }
 
     /* Corner halftone — shrink top corners, hide bottom ones */
