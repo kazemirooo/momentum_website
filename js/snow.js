@@ -9,7 +9,7 @@ const SNOW_END = { month: 1, day: 15 };
 // redrawing a canvas from JavaScript competes with scrolling on iOS Safari.
 const DESKTOP = { maxFlakes: 120, fps: 60, maxDpr: 2 };
 
-function isSnowSeason(date = new Date()) {
+export function isSnowSeason(date = new Date()) {
   const md = (date.getMonth() + 1) * 100 + date.getDate();
   const start = SNOW_START.month * 100 + SNOW_START.day;
   const end = SNOW_END.month * 100 + SNOW_END.day;

@@ -276,14 +276,16 @@ nav li ul a:hover::before {
     width: 100%;
 }
 
-/* Kontakt button */
-.kontakt-link {
+/* Kontakt button.
+   "nav a" in the selector so it outranks "nav a.active" above; otherwise the
+   active Kontakt link on the contact page gets pink text on its pink background. */
+nav a.kontakt-link {
     background: var(--pink-dark);
     color: white;
     font-weight: 600;
 }
 
-.kontakt-link:hover {
+nav a.kontakt-link:hover {
     background: #ff85a3;
     color: white;
     transform: scale(1.05);
@@ -1760,14 +1762,16 @@ footer a:hover {
         flex-wrap: nowrap !important;
     }
 
-    nav a:first-child {
+    /* Meant for the logo. Every menu link is also the first child of its <li>,
+       so exclude the Kontakt button or it loses its pink background on phones. */
+    nav a:first-child:not(.kontakt-link) {
         padding: 0 !important;
         background: none !important;
         transform: none !important;
     }
 
-    nav a:first-child:hover,
-    nav a:first-child:active {
+    nav a:first-child:not(.kontakt-link):hover,
+    nav a:first-child:not(.kontakt-link):active {
         background: none !important;
         transform: none !important;
     }
@@ -2073,4 +2077,228 @@ footer a:hover {
 
 @media (prefers-reduced-motion: reduce) {
     .snow-css { display: none; }
+}
+
+/* =============================================================================
+   SEASONAL CHRISTMAS DECORATIONS (added by js/christmas.js, Dec 1 - Jan 15)
+   Classic red / green / gold, hung on the salon's own cocoa brown so the
+   decorations feel part of the site. The lights are the statement piece;
+   the hat and ornaments stay small and quiet.
+============================================================================= */
+
+:root {
+    --xmas-wire: #4a2e2e;
+}
+
+/* ----- Lights under the menu ----- */
+.xmas-lights {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 30px;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* When the menu slides away on scroll, the lights go with it */
+nav.hidden .xmas-lights {
+    opacity: 0;
+}
+
+.xmas-wire {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    overflow: visible;
+}
+
+.xmas-wire path {
+    fill: none;
+    stroke: var(--xmas-wire);
+    stroke-opacity: 0.7;
+    stroke-width: 1.25;
+}
+
+.xmas-bulb {
+    position: absolute;
+    top: 9px;
+    width: 9px;
+    height: 14px;
+    margin-left: -4.5px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 18%, transparent 45%),
+        var(--bulb);
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb) 70%, transparent);
+    animation: xmas-glow ease-in-out infinite alternate;
+}
+
+/* Socket on top of each bulb */
+.xmas-bulb::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 2px;
+    width: 5px;
+    height: 4px;
+    border-radius: 1px;
+    background: var(--xmas-wire);
+}
+
+/* A slow breath rather than a blink */
+@keyframes xmas-glow {
+    from { opacity: 1; }
+    to   { opacity: 0.72; }
+}
+
+/* ----- Santa hat on the woman's head in the logo -----
+   The box is exactly the logo image, so the hat is placed in % of the logo:
+   her head is centred at ~53% across, its top at ~58% down. */
+.xmas-logo-box {
+    position: relative;
+    display: block;
+    line-height: 0;
+}
+
+.xmas-logo-box img {
+    display: block;
+}
+
+.xmas-hat {
+    position: absolute;
+    left: 47.3%;
+    top: 50%;
+    width: 12.5%;
+    height: auto;
+    transform: rotate(-12deg);
+    transform-origin: 44% 88%;
+    pointer-events: none;
+    filter: drop-shadow(0 0.5px 0.5px rgba(74, 46, 46, 0.35));
+}
+
+/* ----- Hanging ornaments (homepage hero + every page's title section) ----- */
+.xmas-has-ornaments {
+    position: relative;
+}
+
+.xmas-ornaments {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Outer element: the one-time drop on page load */
+.xmas-ornament {
+    position: absolute;
+    top: 0;
+    width: 0;
+    animation: xmas-drop 1.1s cubic-bezier(0.34, 1.45, 0.64, 1) var(--drop-delay) both;
+}
+
+/* Inner element: string + ball, gently swaying from the top */
+.xmas-swing {
+    position: absolute;
+    top: 0;
+    left: -0.5px;
+    width: 1px;
+    height: var(--string);
+    background: color-mix(in srgb, var(--xmas-wire) 45%, transparent);
+    transform-origin: top center;
+    animation: xmas-sway var(--sway) ease-in-out infinite alternate;
+}
+
+.xmas-ball {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: var(--size);
+    height: var(--size);
+    margin-left: calc(var(--size) / -2);
+    margin-top: 5px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.8) 0 9%, transparent 28%),
+        radial-gradient(circle at 50% 45%, var(--ball) 50%, color-mix(in srgb, var(--ball) 65%, #000) 100%);
+    box-shadow: 0 8px 16px rgba(74, 46, 46, 0.2);
+}
+
+/* Gold cap with a little loop */
+.xmas-ball::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 30%;
+    height: 7px;
+    transform: translateX(-50%);
+    border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(90deg, #a07a24, #ecd48a, #a07a24);
+}
+
+@keyframes xmas-drop {
+    from { transform: translateY(calc(-1 * var(--string) - var(--size) - 20px)); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes xmas-sway {
+    from { transform: rotate(-2.5deg); }
+    to   { transform: rotate(2.5deg); }
+}
+
+/* ----- Snow resting on the top edge of the service cards ----- */
+.xmas-card {
+    position: relative;
+}
+
+/* The lumps rise above the card's top edge onto the pink background (white
+   snow on a white card would vanish); the drips hang just over the edge. */
+.xmas-snowcap {
+    position: absolute;
+    top: -14px;
+    left: 6px;
+    right: 6px;
+    width: calc(100% - 12px);
+    height: 24px;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 1px 1.5px rgba(74, 46, 46, 0.16));
+}
+
+.xmas-snowcap path {
+    fill: #fff;
+    stroke: rgba(74, 46, 46, 0.1);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 768px) {
+    .xmas-lights {
+        height: 24px;
+    }
+
+    .xmas-bulb {
+        top: 8px;
+        width: 7px;
+        height: 11px;
+        margin-left: -3.5px;
+        box-shadow: 0 0 7px 1px color-mix(in srgb, var(--bulb) 70%, transparent);
+    }
+
+    .xmas-bulb::before {
+        left: 1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xmas-bulb,
+    .xmas-ornament,
+    .xmas-swing {
+        animation: none;
+    }
 }

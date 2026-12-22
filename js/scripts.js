@@ -1,10 +1,12 @@
 // ===== scripts.js =====
 
 import { isValidEmail, isValidPhone, isValidName, isDateInPast, debounce, throttle } from './helper.js';
-import { initSnow } from './snow.js?v=3';
+import { initSnow } from './snow.js?v=4';
+import { initChristmas } from './christmas.js?v=4';
 
 // ===== SEASONAL SNOW =====
 document.addEventListener('DOMContentLoaded', initSnow);
+document.addEventListener('DOMContentLoaded', initChristmas);
 
 // ===== STICKY HEADER =====
 document.addEventListener('DOMContentLoaded', () => {
