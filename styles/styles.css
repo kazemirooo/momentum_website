@@ -1773,16 +1773,21 @@ footer a:hover {
     }
 
     /* Mobile nav menu */
+    /* Performance: slide with transform (GPU, no relayout) instead of "left",
+       and no backdrop blur. A blur would have to re-blur the animated background
+       shapes and decorations behind it on every frame, which lags on phones.
+       The panel was 95% opaque anyway, so a solid colour looks the same. */
     nav ul.nav-menu {
         position: fixed;
-        left: -100%;
+        left: 0;
         top: 65px !important;
         flex-direction: column;
-        background-color: rgba(255, 200, 217, 0.95);
-        backdrop-filter: blur(14px);
+        background-color: var(--pink-light);
         width: 100%;
         text-align: center;
-        transition: 0.3s;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
         box-shadow: 0 18px 30px rgba(74, 46, 46, 0.12);
         border-radius: 0 0 20px 20px;
         padding: 14px 0 18px;
@@ -1794,7 +1799,9 @@ footer a:hover {
     }
 
     nav ul.nav-menu.active {
-        left: 0;
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.3s ease, visibility 0s;
     }
 
     nav ul.nav-menu li {
