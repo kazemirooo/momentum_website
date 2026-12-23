@@ -2376,3 +2376,185 @@ nav.hidden .xmas-lights {
         animation: none;
     }
 }
+
+
+/* =============================================================================
+   DARK THEME
+   Turned on by html[data-theme="dark"] (toggle in the menu, js/theme.js).
+   Same brown-and-pink palette as the light site, inverted: cocoa background,
+   cream text, pink accents. Light stays the default.
+============================================================================= */
+
+/* ----- Toggle button (both themes) ----- */
+.theme-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(74, 46, 46, 0.18);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--brown);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover { border-color: var(--pink-dark); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle:focus-visible { outline: 2px solid var(--pink-dark); outline-offset: 3px; }
+
+.theme-icon {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    transition: opacity 0.25s ease, transform 0.45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.theme-sun { opacity: 0; transform: rotate(60deg) scale(0.6); }
+html[data-theme="dark"] .theme-sun { opacity: 1; transform: none; }
+html[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(-60deg) scale(0.6); }
+
+.theme-toggle-text { display: none; }
+
+nav.scrolled .theme-toggle { color: white; border-color: rgba(255, 255, 255, 0.5); }
+
+/* The circle reveal swaps the whole page at once; nothing else should animate meanwhile */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+
+@media (max-width: 768px) {
+    /* Phone menu: a full row like the other items, with a text label */
+    nav ul.nav-menu li.theme-toggle-item { padding: 10px 32px; }
+    nav ul.nav-menu .theme-toggle {
+        width: auto;
+        height: 44px;
+        padding: 0 16px 0 44px;
+        border-radius: 999px;
+        font: 500 16px 'DM Sans', sans-serif;
+        color: var(--brown);
+        border-color: rgba(74, 46, 46, 0.2);
+    }
+    nav ul.nav-menu .theme-icon { left: 15px; }
+    nav ul.nav-menu .theme-toggle-text { display: inline; }
+}
+
+/* ----- Palette ----- */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --brown: #fff5f8;          /* text */
+    --brown-light: #ffc8d9;    /* secondary text */
+    --pink-light: #5c3b3b;     /* surfaces that were light pink */
+    --bg-light: #4a2e2e;
+    --xmas-wire: #ffc8d9;
+    --dark-bg: #4a2e2e;
+    --dark-card: rgba(92, 59, 59, 0.72);
+    --dark-card-solid: #5c3b3b;
+    --dark-line: rgba(255, 200, 217, 0.16);
+    --dark-field: #553535;
+}
+
+html[data-theme="dark"] body { background: var(--dark-bg); }
+
+/* Soft background shapes: same shapes, deeper tones */
+html[data-theme="dark"] .shape-1 { background: radial-gradient(circle, #6b4444, #5c3b3b); }
+html[data-theme="dark"] .shape-2 { background: radial-gradient(circle, #5c3b3b, #553535); }
+html[data-theme="dark"] .shape-3 { background: radial-gradient(circle, #7a4a55, #6b4444); }
+html[data-theme="dark"] .shape-4 { background: radial-gradient(circle, #553535, #4f3131); }
+
+/* ----- Menu ----- */
+html[data-theme="dark"] nav { background: #3f2626; }
+html[data-theme="dark"] nav.scrolled { background: rgba(58, 35, 35, 0.88); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35); }
+html[data-theme="dark"] nav li ul { background: var(--dark-card-solid); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+html[data-theme="dark"] nav li ul a:hover { background: #6b4444; }
+html[data-theme="dark"] .theme-toggle { border-color: var(--dark-line); }
+html[data-theme="dark"] nav ul.nav-menu li { border-bottom-color: var(--dark-line); }
+@media (max-width: 768px) {
+    html[data-theme="dark"] nav ul.nav-menu { background-color: #3f2626; box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35); }
+    html[data-theme="dark"] nav ul.nav-menu .theme-toggle { border-color: var(--dark-line); }
+}
+
+/* ----- Cards and panels that were translucent white ----- */
+html[data-theme="dark"] .stats-bar,
+html[data-theme="dark"] .review-section { background: rgba(92, 59, 59, 0.4); border-color: var(--dark-line); }
+
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .cta-section,
+html[data-theme="dark"] .about,
+html[data-theme="dark"] .bottom-buttons,
+html[data-theme="dark"] .usluge-card,
+html[data-theme="dark"] .usluge-levi,
+html[data-theme="dark"] .usluge-desni,
+html[data-theme="dark"] article,
+html[data-theme="dark"] form,
+html[data-theme="dark"] .forma-card,
+html[data-theme="dark"] .info-card,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .paket-card,
+html[data-theme="dark"] .paketi-cta {
+    background: var(--dark-card);
+    border-color: var(--dark-line);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] .service-card:hover { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); border-color: rgba(255, 182, 201, 0.35); }
+html[data-theme="dark"] .usluge-levi ul li,
+html[data-theme="dark"] .usluge-desni ul li { border-bottom-color: var(--dark-line); }
+html[data-theme="dark"] .mapa-card { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+
+/* ----- Buttons ----- */
+html[data-theme="dark"] .btn-outline { background: rgba(92, 59, 59, 0.6); border-color: rgba(255, 182, 201, 0.4); }
+html[data-theme="dark"] .btn-outline:hover { background: #6b4444; }
+html[data-theme="dark"] .forma-card button[type="submit"]:hover { background: #ff85a3; }
+
+/* ----- Forms ----- */
+html[data-theme="dark"] form input,
+html[data-theme="dark"] form textarea,
+html[data-theme="dark"] .forma-group input,
+html[data-theme="dark"] .forma-group select,
+html[data-theme="dark"] .forma-group textarea {
+    background: var(--dark-field);
+    border-color: rgba(255, 200, 217, 0.22);
+    color: #fff5f8;
+}
+html[data-theme="dark"] form input::placeholder,
+html[data-theme="dark"] form textarea::placeholder,
+html[data-theme="dark"] .forma-group input::placeholder,
+html[data-theme="dark"] .forma-group textarea::placeholder { color: rgba(255, 200, 217, 0.55); }
+html[data-theme="dark"] form input:focus,
+html[data-theme="dark"] form textarea:focus,
+html[data-theme="dark"] .forma-group input:focus,
+html[data-theme="dark"] .forma-group select:focus,
+html[data-theme="dark"] .forma-group textarea:focus { background: #5c3b3b; border-color: var(--pink-mid); }
+html[data-theme="dark"] form input.error,
+html[data-theme="dark"] form textarea.error { background: #5a2f33; }
+html[data-theme="dark"] form input.success,
+html[data-theme="dark"] form textarea.success { background: #3f4a3a; }
+html[data-theme="dark"] .error-message { color: #ff8a8a; }
+html[data-theme="dark"] .forma-hint { color: rgba(255, 200, 217, 0.6); }
+html[data-theme="dark"] .success-message { background: #3f4a3a; border-color: #7fbf83; }
+html[data-theme="dark"] .success-message h3,
+html[data-theme="dark"] .success-message p { color: #d8f0d9; }
+
+/* ----- Packages ----- */
+html[data-theme="dark"] .paket-card-cena .stara-cena,
+html[data-theme="dark"] .paket-card-cena .vreme { color: rgba(255, 200, 217, 0.6); }
+html[data-theme="dark"] .badge-popust { background: #3f4a3a; color: #d8f0d9; }
+
+/* ----- Footer, loader, extras ----- */
+html[data-theme="dark"] footer { background: rgba(58, 35, 35, 0.75); border-top-color: var(--dark-line); }
+html[data-theme="dark"] .back-to-top { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+html[data-theme="dark"] .xmas-snowcap path { stroke: rgba(0, 0, 0, 0.15); }
+html[data-theme="dark"] .xmas-ball { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35); }
+
+/* Logo: the olive figure disappears on cocoa, so draw it in the cream text colour */
+html[data-theme="dark"] nav .container > a img:not(.xmas-hat) {
+    filter: brightness(0) invert(96%) sepia(8%) saturate(400%) hue-rotate(295deg);
+}

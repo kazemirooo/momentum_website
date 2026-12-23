@@ -1,12 +1,14 @@
 // ===== scripts.js =====
 
 import { isValidEmail, isValidPhone, isValidName, isDateInPast, debounce, throttle } from './helper.js';
-import { initSnow } from './snow.js?v=4';
-import { initChristmas } from './christmas.js?v=4';
+import { initSnow } from './snow.js?v=5';
+import { initChristmas } from './christmas.js?v=5';
+import { initTheme } from './theme.js?v=5';
 
 // ===== SEASONAL SNOW =====
 document.addEventListener('DOMContentLoaded', initSnow);
 document.addEventListener('DOMContentLoaded', initChristmas);
+document.addEventListener('DOMContentLoaded', initTheme);
 
 // ===== STICKY HEADER =====
 document.addEventListener('DOMContentLoaded', () => {

@@ -3,7 +3,7 @@
 // and hanging ornaments in the homepage hero. Uses the same date window as the snow.
 // All motion is CSS (opacity/transform only), so it stays smooth on phones.
 
-import { isSnowSeason } from './snow.js?v=4';
+import { isSnowSeason } from './snow.js?v=5';
 
 // Classic Christmas, tuned to sit beside the salon's pink and cocoa brown
 const COLORS = ['#b3122e', '#d4a537', '#1d6b45']; // cranberry, antique gold, pine
