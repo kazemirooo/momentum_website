@@ -570,6 +570,15 @@ main.container {
     margin-bottom: 30px;
 }
 
+.review-label a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+.review-label a:hover {
+    color: var(--brown);
+}
+
 .review-quote {
     font-family: 'Cormorant Garamond', serif;
     font-size: 22px;
@@ -682,7 +691,7 @@ main.container {
     font-weight: 600;
     transition: all 0.3s ease;
     text-decoration: none;
-    color: white;
+    color: var(--brown);
     display: inline-block;
     box-shadow: 0 4px 12px rgba(255, 182, 201, 0.3);
     font-size: 15px;
@@ -1194,7 +1203,7 @@ form textarea.success {
     width: 100%;
     padding: 14px;
     background: var(--pink-mid);
-    color: white;
+    color: #4a2e2e;
     border: none;
     border-radius: 10px;
     font-size: 16px;
@@ -1207,6 +1216,7 @@ form textarea.success {
 
 .forma-card button[type="submit"]:hover {
     background: var(--brown);
+    color: white;
     transform: translateY(-2px);
 }
 
@@ -2510,9 +2520,10 @@ html[data-theme="dark"] .usluge-desni ul li { border-bottom-color: var(--dark-li
 html[data-theme="dark"] .mapa-card { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
 
 /* ----- Buttons ----- */
+html[data-theme="dark"] .btn { color: #4a2e2e; }
 html[data-theme="dark"] .btn-outline { background: rgba(92, 59, 59, 0.6); border-color: rgba(255, 182, 201, 0.4); }
 html[data-theme="dark"] .btn-outline:hover { background: #6b4444; }
-html[data-theme="dark"] .forma-card button[type="submit"]:hover { background: #ff85a3; }
+html[data-theme="dark"] .forma-card button[type="submit"]:hover { background: #ff85a3; color: #4a2e2e; }
 
 /* ----- Forms ----- */
 html[data-theme="dark"] form input,
@@ -2557,4 +2568,17 @@ html[data-theme="dark"] .xmas-ball { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
 /* Logo: the olive figure disappears on cocoa, so draw it in the cream text colour */
 html[data-theme="dark"] nav .container > a img:not(.xmas-hat) {
     filter: brightness(0) invert(96%) sepia(8%) saturate(400%) hue-rotate(295deg);
+}
+
+/* =============================================================================
+   404 PAGE
+============================================================================= */
+.not-found {
+    min-height: 70vh;
+}
+
+.not-found-en {
+    color: var(--brown-light);
+    font-size: 15px;
+    margin: -10px 0 30px;
 }
