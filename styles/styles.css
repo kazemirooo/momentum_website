@@ -281,13 +281,13 @@ nav li ul a:hover::before {
    active Kontakt link on the contact page gets pink text on its pink background. */
 nav a.kontakt-link {
     background: var(--pink-dark);
-    color: white;
+    color: #4a2e2e;
     font-weight: 600;
 }
 
 nav a.kontakt-link:hover {
     background: #ff85a3;
-    color: white;
+    color: #4a2e2e;
     transform: scale(1.05);
 }
 
@@ -385,7 +385,7 @@ main.container {
     font-weight: 500;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--pink-dark);
+    color: var(--brown);
     margin-bottom: 20px;
     opacity: 0;
     animation: fadeUp 0.8s ease 0.2s forwards;
@@ -1888,7 +1888,7 @@ footer a:hover {
         font-size: 17px !important;
         font-weight: 600;
         text-align: center !important;
-        color: white !important;
+        color: #4a2e2e !important;
         background: var(--pink-dark) !important;
         border-radius: 12px;
         box-shadow: 0 6px 16px rgba(255, 157, 181, 0.45);
